@@ -1,0 +1,14 @@
+{
+  "name": "guerra-brasil-crm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CRM de prospecção comercial da Guerra Brasil Seguros.",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node --check app.js && node --check sw.js"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

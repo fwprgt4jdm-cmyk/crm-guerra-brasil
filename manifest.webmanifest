@@ -1,0 +1,17 @@
+{
+  "name": "Guerra Brasil CRM",
+  "short_name": "Guerra CRM",
+  "description": "CRM de prospecção comercial da Guerra Brasil Seguros.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#283382",
+  "icons": [
+    {
+      "src": "logo-guerra-brasil.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

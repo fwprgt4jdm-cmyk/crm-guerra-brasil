@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#283382">
+  <title>Guerra Brasil CRM</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <img src="logo-guerra-brasil.svg" alt="Guerra Brasil Seguros">
+      <div>
+        <p class="eyebrow">CRM DE PROSPECÇÃO</p>
+        <h1>Acesse sua conta</h1>
+        <p>Entre com seu e-mail e senha para continuar.</p>
+      </div>
+      <form id="loginForm">
+        <label>E-mail<input name="email" type="email" autocomplete="username" required placeholder="seuemail@empresa.com.br"></label>
+        <label>Senha<input name="password" type="password" autocomplete="current-password" required placeholder="Sua senha"></label>
+        <button class="primary-button" type="submit">Entrar no CRM</button>
+        <p class="login-error" id="loginError"></p>
+      </form>
+      <small>Ambiente seguro. Seus dados são protegidos por sessão autenticada.</small>
+    </div>
+  </div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img class="brand-logo" src="logo-guerra-brasil.svg" alt="Guerra Brasil Seguros">
+    </div>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span>Visão geral</button>
+      <button class="nav-item" data-view="pipeline"><span class="nav-icon">▥</span>Funil comercial</button>
+      <button class="nav-item" data-view="leads"><span class="nav-icon">◎</span>Leads</button>
+      <button class="nav-item" data-view="tasks"><span class="nav-icon">✓</span>Tarefas</button>
+      <button class="nav-item" data-view="reports"><span class="nav-icon">⌁</span>Relatórios</button>
+      <div class="nav-label">ADMINISTRAÇÃO</div>
+      <button class="nav-item team-nav" data-view="team"><span class="nav-icon">♙</span>Equipe</button>
+      <button class="nav-item admin-nav" data-view="settings"><span class="nav-icon">⚙</span>Configurações</button>
+    </nav>
+
+    <div class="sidebar-card">
+      <span class="sidebar-card-icon">?</span>
+      <strong>Precisa de ajuda?</strong>
+      <p>Acesse o guia rápido do CRM.</p>
+      <button id="openGuide">Ver guia</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-button menu-button" id="menuButton" aria-label="Abrir menu">☰</button>
+      <div class="search">
+        <span>⌕</span>
+        <input id="globalSearch" type="search" placeholder="Buscar clientes, contatos ou oportunidades">
+      </div>
+      <div class="top-actions">
+        <button class="icon-button notification" id="notificationButton" aria-label="Notificações">◌<i></i></button>
+        <div class="user" id="userButton">
+          <div class="avatar">RG</div>
+          <div class="user-copy"><strong id="currentUserName">Usuário</strong><small id="currentUserRole">Perfil</small></div>
+          <span class="chevron">⌄</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="view active" id="dashboard">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">QUINTA-FEIRA, 04 DE JUNHO</p>
+            <h1>Bom dia, Rafael.</h1>
+            <p>Acompanhe o ritmo da operação comercial e as prioridades do dia.</p>
+          </div>
+          <button class="primary-button open-lead-modal"><span>＋</span>Novo lead</button>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon yellow">◎</span><span class="trend up">+12%</span></div>
+            <small>Total de leads</small><strong id="metricTotalLeads">0</strong><p id="metricNewLeads">0 novos neste mês</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon blue">▥</span><span class="trend up">+8%</span></div>
+            <small>Em negociação</small><strong id="metricOpenValue">R$ 0</strong><p id="metricOpenLeads">0 oportunidades abertas</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon green">✓</span><span class="trend up">+18%</span></div>
+            <small>Fechado no mês</small><strong id="metricWonValue">R$ 0</strong><p id="metricWonLeads">0 negócios ganhos</p>
+          </article>
+          <article class="metric-card alert-card">
+            <div class="metric-top"><span class="metric-icon red">!</span><span class="trend down">Atenção</span></div>
+            <small>Tarefas atrasadas</small><strong id="metricOverdueTasks">0</strong><p id="metricHighTasks">0 com alta prioridade</p>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel funnel-panel">
+            <div class="panel-head">
+              <div><h2>Funil comercial</h2><p>Oportunidades por etapa</p></div>
+              <button class="text-button" data-go="pipeline">Ver funil completo</button>
+            </div>
+            <div class="funnel" id="dashboardFunnel"></div>
+          </article>
+
+          <article class="panel tasks-panel">
+            <div class="panel-head">
+              <div><h2>Prioridades de hoje</h2><p id="dashboardTaskCount">0 tarefas para concluir</p></div>
+              <button class="text-button" data-go="tasks">Ver todas</button>
+            </div>
+            <div class="task-list" id="dashboardTasks"></div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid lower-grid">
+          <article class="panel activity-panel">
+            <div class="panel-head">
+              <div><h2>Atividade recente</h2><p>Movimentações da equipe</p></div>
+              <button class="ghost-button">Hoje⌄</button>
+            </div>
+            <div class="timeline" id="recentActivity"></div>
+          </article>
+
+          <article class="panel ranking-panel">
+            <div class="panel-head"><div><h2>Desempenho da equipe</h2><p>Fechamentos no mês</p></div><button class="text-button" data-go="reports">Detalhes</button></div>
+            <div class="ranking" id="teamRanking"></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="view" id="pipeline">
+        <div class="page-head compact">
+          <div><p class="eyebrow">OPERAÇÃO COMERCIAL</p><h1>Funil comercial</h1><p>Arraste oportunidades entre as etapas para atualizar o andamento.</p></div>
+          <button class="primary-button open-lead-modal"><span>＋</span>Novo lead</button>
+        </div>
+        <div class="pipeline-toolbar">
+          <div class="segmented" id="pipelineModes"><button class="active" data-mode="all">Todos</button><button data-mode="open">Em aberto</button><button data-mode="stale">Sem movimentação</button></div>
+          <div class="toolbar-actions"><select class="ghost-select" id="pipelineOwnerFilter"><option value="">Todos os responsáveis</option></select><select class="ghost-select" id="pipelineSourceFilter"><option value="">Todas as origens</option></select></div>
+        </div>
+        <div class="kanban" id="kanban"></div>
+      </div>
+
+      <div class="view" id="leads">
+        <div class="page-head compact">
+          <div><p class="eyebrow">CARTEIRA COMERCIAL</p><h1>Leads e oportunidades</h1><p>Consulte, filtre e acompanhe todos os contatos cadastrados.</p></div>
+          <button class="primary-button open-lead-modal"><span>＋</span>Novo lead</button>
+        </div>
+        <div class="table-panel">
+          <div class="table-toolbar"><div class="mini-search"><span>⌕</span><input id="leadSearch" placeholder="Buscar na carteira"></div><button class="ghost-button" id="leadFilterButton">Todos os leads</button><button class="ghost-button" id="exportLeads">Exportar</button></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Cliente</th><th>Produto</th><th>Responsável</th><th>Etapa</th><th>Valor estimado</th><th>Próxima ação</th></tr></thead>
+              <tbody id="leadTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="tasks">
+        <div class="page-head compact"><div><p class="eyebrow">FOLLOW-UP</p><h1>Tarefas</h1><p>Organize retornos e não deixe nenhuma oportunidade esfriar.</p></div><button class="primary-button" id="openTaskModal"><span>＋</span>Nova tarefa</button></div>
+        <div class="task-summary"><div><strong id="taskTodayCount">0</strong><span>Para hoje</span></div><div><strong id="taskOverdueCount">0</strong><span>Atrasadas</span></div><div><strong id="taskWeekCount">0</strong><span>Esta semana</span></div><div><strong id="taskDoneCount">0</strong><span>Concluídas</span></div></div>
+        <div class="task-board panel">
+          <h2>Agenda comercial</h2>
+          <div id="taskBoard"></div>
+        </div>
+      </div>
+
+      <div class="view" id="reports">
+        <div class="page-head compact"><div><p class="eyebrow">INTELIGÊNCIA COMERCIAL</p><h1>Relatórios</h1><p>Indicadores para decisões rápidas e acompanhamento da equipe.</p></div><button class="ghost-button" id="exportReport">Exportar relatório</button></div>
+        <div class="report-grid">
+          <article class="panel chart-card"><div class="panel-head"><div><h2>Conversão por mês</h2><p>Leads convertidos em negócios</p></div><b id="conversionRate">0%</b></div><div class="bar-chart"><div><i style="height:42%"></i><span>Jan</span></div><div><i style="height:55%"></i><span>Fev</span></div><div><i style="height:48%"></i><span>Mar</span></div><div><i style="height:66%"></i><span>Abr</span></div><div><i style="height:72%"></i><span>Mai</span></div><div><i class="current" style="height:82%"></i><span>Jun</span></div></div></article>
+          <article class="panel source-card"><div class="panel-head"><div><h2>Origem dos leads</h2><p>Distribuição da carteira</p></div></div><div class="donut"><div id="sourceDonut"><span id="sourceTotal">0<small>leads</small></span></div></div><ul id="sourceList"></ul></article>
+        </div>
+      </div>
+
+      <div class="view" id="team">
+        <div class="page-head compact"><div><p class="eyebrow">ADMINISTRAÇÃO</p><h1>Equipe</h1><p>Gerencie usuários, acessos, metas e carteiras.</p></div><button class="primary-button" id="openUserModal"><span>＋</span>Novo usuário</button></div>
+        <div class="team-grid" id="teamGrid"></div>
+      </div>
+
+      <div class="view" id="settings">
+        <div class="page-head compact"><div><p class="eyebrow">ADMINISTRAÇÃO</p><h1>Configurações</h1><p>Personalize o funcionamento do CRM para sua operação.</p></div></div>
+        <div class="settings-grid">
+          <article class="setting-card"><span>▥</span><div><h3>Backup dos dados</h3><p>Exporte uma cópia completa e solicite um backup do banco de dados.</p></div><button data-action="backup">Exportar backup</button></article>
+          <article class="setting-card"><span>◎</span><div><h3>Status da publicação</h3><p>Verifique se o servidor e o banco de dados estão respondendo corretamente.</p></div><button data-action="health">Verificar sistema</button></article>
+          <article class="setting-card"><span>♙</span><div><h3>Perfis e permissões</h3><p>Administrador, gestor e usuário comercial com acessos separados.</p></div><button data-action="permissions">Ver estrutura</button></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="leadModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
+      <div class="modal-head"><div><span class="eyebrow">NOVA OPORTUNIDADE</span><h2 id="leadModalTitle">Cadastrar lead</h2></div><button class="close-modal" aria-label="Fechar">×</button></div>
+      <form id="leadForm">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <label class="full">Cliente ou empresa<input name="company" required placeholder="Ex.: Empresa Horizonte"></label>
+          <label>Pessoa de contato<input name="contact" required placeholder="Nome do contato"></label>
+          <label>WhatsApp<input name="phone" placeholder="(00) 00000-0000"></label>
+          <label>E-mail<input name="email" type="email" placeholder="contato@empresa.com.br"></label>
+          <label>Cidade/Estado<input name="city" placeholder="Ex.: São Paulo/SP"></label>
+          <label>Produto de interesse<select name="product"><option>Seguro Empresarial</option><option>Seguro Frota</option><option>Seguro Saúde</option><option>Seguro Condomínio</option><option>Seguro Garantia</option></select></label>
+          <label>Valor estimado<input name="value" placeholder="R$ 0,00"></label>
+          <label>Origem<select name="source"><option>Indicação</option><option>Site</option><option>Revenda</option><option>Campanha</option><option>Prospecção</option></select></label>
+          <label>Responsável<select name="owner"><option>Ana Martins</option><option>João Lima</option><option>Carla Souza</option></select></label>
+          <label>Etapa<select name="stage"><option>Novo lead</option><option>Qualificação</option><option>Proposta</option><option>Negociação</option><option>Fechado</option></select></label>
+          <label>Próxima ação<input name="nextAction" placeholder="Ex.: Ligar para o cliente"></label>
+          <label>Data do próximo contato<input name="nextDate" type="datetime-local"></label>
+          <label class="full">Observações<textarea name="notes" rows="3" placeholder="Contexto inicial da oportunidade"></textarea></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-button close-modal">Cancelar</button><button type="submit" class="primary-button" id="leadSubmitButton">Cadastrar lead</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="taskModal" aria-hidden="true">
+    <div class="modal compact-modal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+      <div class="modal-head"><div><span class="eyebrow">FOLLOW-UP</span><h2 id="taskModalTitle">Nova tarefa</h2></div><button class="close-modal" aria-label="Fechar">×</button></div>
+      <form id="taskForm">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <label class="full">Título da tarefa<input name="title" required placeholder="Ex.: Retornar proposta"></label>
+          <label class="full">Lead vinculado<select name="leadId" id="taskLeadSelect" required></select></label>
+          <label>Responsável<select name="owner"><option>Ana Martins</option><option>João Lima</option><option>Carla Souza</option></select></label>
+          <label>Prioridade<select name="priority"><option value="high">Alta</option><option value="medium">Média</option><option value="low">Baixa</option></select></label>
+          <label class="full">Data e horário<input name="dueAt" type="datetime-local" required></label>
+          <label class="full">Observações<textarea name="notes" rows="3" placeholder="Detalhes para o próximo contato"></textarea></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-button close-modal">Cancelar</button><button type="submit" class="primary-button">Salvar tarefa</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="userModal" aria-hidden="true">
+    <div class="modal compact-modal" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+      <div class="modal-head"><div><span class="eyebrow">ADMINISTRAÇÃO</span><h2 id="userModalTitle">Novo usuário</h2></div><button class="close-modal" aria-label="Fechar">×</button></div>
+      <form id="userForm">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <label class="full">Nome<input name="name" required placeholder="Nome completo"></label>
+          <label class="full">E-mail<input name="email" type="email" required placeholder="usuario@empresa.com.br"></label>
+          <label>Telefone<input name="phone" placeholder="(00) 00000-0000"></label>
+          <label>Região ou carteira<input name="region" placeholder="Ex.: São Paulo"></label>
+          <label>Perfil<select name="role"><option value="sales">Usuário comercial</option><option value="manager">Gestor</option><option value="admin">Administrador</option></select></label>
+          <label>Status<select name="status"><option value="active">Ativo</option><option value="inactive">Inativo</option></select></label>
+          <label>Meta individual<input name="goal" inputmode="numeric" placeholder="R$ 0,00"></label>
+          <label>Cor do perfil<select name="color"><option value="blue-bg">Azul</option><option value="yellow-bg">Amarelo</option><option value="green-bg">Verde</option></select></label>
+          <label class="full">Senha<input name="password" type="password" minlength="10" placeholder="Mínimo de 10 caracteres"></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="secondary-button close-modal">Cancelar</button><button type="submit" class="primary-button">Salvar usuário</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="guideModal" aria-hidden="true">
+    <div class="modal guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <div class="modal-head"><div><span class="eyebrow">GUIA RÁPIDO</span><h2 id="guideTitle">Como usar o CRM</h2></div><button class="close-modal" aria-label="Fechar">×</button></div>
+      <div class="guide-steps">
+        <div><b>1</b><span><strong>Cadastre oportunidades</strong><small>Use “Novo lead” para registrar clientes, produtos e responsáveis.</small></span></div>
+        <div><b>2</b><span><strong>Atualize o funil</strong><small>Arraste os cartões conforme a negociação avançar.</small></span></div>
+        <div><b>3</b><span><strong>Planeje o follow-up</strong><small>Crie tarefas para ligações, propostas, reuniões e retornos.</small></span></div>
+        <div><b>4</b><span><strong>Registre o histórico</strong><small>Abra um lead e anote cada interação importante.</small></span></div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="lead-drawer" id="leadDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div><span class="eyebrow">OPORTUNIDADE</span><h2 id="drawerCompany">Lead</h2><p id="drawerContact"></p></div>
+      <button id="closeDrawer" aria-label="Fechar">×</button>
+    </div>
+    <div class="drawer-actions">
+      <button class="primary-button" id="drawerEdit">Editar</button>
+      <button class="secondary-button" id="drawerTask">Criar tarefa</button>
+      <button class="danger-button" id="drawerDelete">Excluir</button>
+    </div>
+    <div class="drawer-grid" id="drawerFields"></div>
+    <div class="drawer-section">
+      <h3>Registrar interação</h3>
+      <form class="interaction-form" id="interactionForm">
+        <select name="type"><option>Ligação</option><option>WhatsApp</option><option>E-mail</option><option>Reunião</option><option>Proposta</option></select>
+        <textarea name="note" rows="2" required placeholder="O que aconteceu neste contato?"></textarea>
+        <button class="primary-button" type="submit">Adicionar ao histórico</button>
+      </form>
+    </div>
+    <div class="drawer-section">
+      <h3>Histórico</h3>
+      <div class="drawer-history" id="drawerHistory"></div>
+    </div>
+  </aside>
+
+  <div class="popover notification-popover" id="notificationPopover">
+    <div class="popover-head"><strong>Notificações</strong><button id="closeNotifications">×</button></div>
+    <div id="notificationList"></div>
+  </div>
+
+  <div class="popover user-popover" id="userPopover">
+    <strong id="popoverUserName">Usuário</strong><small id="popoverUserRole">Perfil</small>
+    <button data-action="backup">Exportar backup</button>
+    <button data-action="logout">Sair da conta</button>
+  </div>
+
+  <div class="toast" id="toast">Lead cadastrado com sucesso.</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
